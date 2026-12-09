@@ -1,0 +1,40 @@
+
+<!-- Main container for the quiz success page. -->
+<div class="success-container">
+
+  <!-- Card containing the success message and quiz information. -->
+  <mat-card class="success-card">
+
+    <mat-card-content>
+
+      <!-- Success icon displayed above the message. -->
+      <mat-icon class="success-icon" aria-hidden="true">
+        check_circle
+      </mat-icon>
+
+      <h1>Quiz Created Successfully!</h1>
+
+      <p class="success-message">
+        Your quiz has been saved and is ready to be shared.
+      </p>
+
+      <!-- Container displaying the unique ID of the newly created quiz. -->
+      <div class="quiz-id-container">
+
+        <p>Your Quiz ID:</p>
+
+        <!-- Displays the quizId property defined in quiz-created.ts. -->
+        <strong>{{ quizId }}</strong>
+
+      </div>
+
+      <!-- Navigates the user back to the main dashboard. -->
+      <button mat-flat-button (click)="returnToDashboard()">
+        Return to Main Menu
+      </button>
+
+    </mat-card-content>
+
+  </mat-card>
+
+</div>

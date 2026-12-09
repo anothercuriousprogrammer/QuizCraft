@@ -1,0 +1,142 @@
+
+/* Main container for the quiz selection page. */
+.solve-quiz-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Back button above the page heading. */
+.back-button {
+  margin-bottom: var(--qc-space-lg);
+}
+
+/* Page heading and introductory text. */
+.page-header {
+  margin-bottom: var(--qc-space-xl);
+}
+
+.page-header h1 {
+  margin: 0 0 var(--qc-space-sm);
+}
+
+.page-header p {
+  color: var(--qc-color-text-muted);
+  margin: 0;
+}
+
+/* Search card. */
+.search-card {
+  background-color: var(--qc-color-surface);
+  border-radius: var(--qc-radius-lg);
+}
+
+/* Space between the input field and search button. */
+.search-form {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--qc-space-md);
+  margin-top: var(--qc-space-lg);
+}
+
+/* Allows the input field to use the available width. */
+.search-field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Search button alignment. */
+.search-form button {
+  margin-top: 4px;
+}
+
+/* Recent quizzes section. */
+.recent-section {
+  margin-top: var(--qc-space-2xl);
+}
+
+.recent-section h2 {
+  margin-bottom: var(--qc-space-lg);
+}
+
+/* Container grouping the individual quiz cards. */
+.quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-md);
+}
+
+/* Individual quiz card. */
+.quiz-card {
+  background-color: var(--qc-color-surface);
+  border-radius: var(--qc-radius-md);
+}
+
+/* Aligns quiz information and the selection button. */
+.quiz-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qc-space-lg);
+}
+
+/* Quiz information. */
+.quiz-information {
+  min-width: 0;
+}
+
+.quiz-information h3 {
+  margin: 0 0 var(--qc-space-sm);
+  overflow-wrap: anywhere;
+}
+
+.quiz-information p {
+  color: var(--qc-color-text-muted);
+  margin: var(--qc-space-xs) 0;
+}
+
+/* Quiz ID can wrap if it is particularly long. */
+.quiz-information .quiz-id {
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+/* Error messages. */
+.error-message {
+  color: var(--qc-color-error);
+  margin: var(--qc-space-sm) 0 0;
+}
+
+/* Loading and empty-state messages. */
+.status-message,
+.empty-message {
+  color: var(--qc-color-text-muted);
+}
+
+/* Responsive layout for smartphones and smaller screens. */
+@media (max-width: 600px) {
+
+  .search-form {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .search-field {
+    width: 100%;
+  }
+
+  .search-form button {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .quiz-card-content {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .quiz-card-content button {
+    width: 100%;
+  }
+
+}

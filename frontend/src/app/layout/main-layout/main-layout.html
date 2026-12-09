@@ -1,0 +1,58 @@
+
+<!-- Application header and navigation. -->
+<mat-toolbar class="app-toolbar">
+
+  <div class="header-content">
+
+    <!-- Application branding -->
+    <a
+      mat-button
+      routerLink="/dashboard"
+      class="brand">
+      QuizCraft
+    </a>
+
+    <!-- Main navigation -->
+    <nav class="main-navigation" aria-label="Main navigation">
+
+      <a
+        mat-button
+        routerLink="/dashboard"
+        routerLinkActive="active">
+        Dashboard
+      </a>
+
+      <a
+        mat-button
+        routerLink="/create-quiz"
+        routerLinkActive="active">
+        Create Quiz
+      </a>
+
+      <a
+        mat-button
+        routerLink="/select-quiz"
+        routerLinkActive="active">
+        Solve Quizzes
+      </a>
+
+      <a
+        mat-button
+        routerLink="/leaderboards"
+        routerLinkActive="active">
+        Leaderboards
+      </a>
+
+    </nav>
+
+  </div>
+
+</mat-toolbar>
+
+
+<!-- Main content of the currently selected page -->
+<main class="main-content">
+
+  <router-outlet></router-outlet>
+
+</main>

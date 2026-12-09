@@ -1,0 +1,86 @@
+
+<!-- Main container for the dashboard page. -->
+<div class="dashboard-container">
+
+  <h1>Main Menu</h1>
+
+  <!-- Grid containing the three main application features. -->
+  <div class="menu-options">
+
+    <!-- Create quiz card. -->
+    <mat-card
+      class="menu-card"
+      appearance="outlined"
+      (click)="openCreateQuiz()">
+
+      <mat-card-content>
+
+        <mat-icon class="menu-icon">add_circle</mat-icon>
+
+        <h2>Create a quiz</h2>
+
+        <p>
+          Create your own quiz and share it with others.
+        </p>
+
+        <button mat-button color="primary" type="button">
+          Get started
+        </button>
+
+      </mat-card-content>
+
+    </mat-card>
+
+
+    <!-- Solve quizzes card. -->
+    <mat-card
+      class="menu-card"
+      appearance="outlined"
+      (click)="openSolveQuiz()">
+
+      <mat-card-content>
+
+        <mat-icon class="menu-icon">quiz</mat-icon>
+
+        <h2>Solve quizzes</h2>
+
+        <p>
+          Test your knowledge by solving quizzes created by others.
+        </p>
+
+        <button mat-button color="primary" type="button">
+          Get started
+        </button>
+
+      </mat-card-content>
+
+    </mat-card>
+
+
+    <!-- Leaderboards card. -->
+    <mat-card
+      class="menu-card"
+      appearance="outlined"
+      (click)="openLeaderboards()">
+
+      <mat-card-content>
+
+        <mat-icon class="menu-icon">emoji_events</mat-icon>
+
+        <h2>Leaderboards</h2>
+
+        <p>
+          See the highest-scoring participants and their achievements.
+        </p>
+
+        <button mat-button color="primary" type="button">
+          View rankings
+        </button>
+
+      </mat-card-content>
+
+    </mat-card>
+
+  </div>
+
+</div>

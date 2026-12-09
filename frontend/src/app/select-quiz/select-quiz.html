@@ -1,0 +1,144 @@
+
+<!-- Main container for the quiz selection page. -->
+<div class="solve-quiz-container">
+
+  <!-- Button that navigates back to the main dashboard. -->
+  <button
+    mat-stroked-button
+    type="button"
+    class="back-button"
+    (click)="goToDashboard()"
+  >
+    Back to Main Menu
+  </button>
+
+  <!-- Container for the page heading and introductory text. -->
+  <div class="page-header">
+    <h1>Solve a Quiz</h1>
+    <p>Enter a quiz ID or choose one of the recently published quizzes.</p>
+  </div>
+
+  <!-- Section allowing users to search for a quiz by its ID. -->
+  <section class="search-section">
+
+    <mat-card appearance="outlined" class="search-card">
+      <mat-card-header>
+        <mat-card-title>Find a Quiz</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+
+        <!-- Container grouping the quiz ID input and search button. -->
+        <div class="search-form">
+
+          <!--
+            Two-way data binding connects the input to quizIdInput.
+
+            Changes in the input update the TypeScript property,
+            and changes to the property update the input.
+          -->
+          <mat-form-field appearance="outline" class="search-field">
+            <mat-label>Quiz ID</mat-label>
+            <input
+              matInput
+              type="text"
+              placeholder="Enter quiz ID"
+              [(ngModel)]="quizIdInput"
+            />
+          </mat-form-field>
+
+          <!-- Searches for the quiz using the entered ID. -->
+          <button
+            mat-flat-button
+            type="button"
+            (click)="selectQuizById(quizIdInput)"
+            [disabled]="isSearching()"
+          >
+            Find Quiz
+          </button>
+
+        </div>
+
+        <!-- Displays an error if the quiz search fails. -->
+        @if (searchError()) {
+          <p class="error-message">{{ searchError() }}</p>
+        }
+
+        <!-- Displays a message while the backend checks the quiz ID. -->
+        @if (isSearching()) {
+          <p class="status-message">Checking quiz...</p>
+        }
+
+      </mat-card-content>
+    </mat-card>
+
+  </section>
+
+  <!-- Section displaying the five most recently published quizzes. -->
+  <section class="recent-section">
+
+    <h2>Recently Created Quizzes</h2>
+
+    <!-- Displays a loading message while quizzes are retrieved. -->
+    @if (isLoading()) {
+      <p class="status-message">Loading recent quizzes...</p>
+    }
+
+    <!-- Displays an error if retrieving the recent quizzes fails. -->
+    @if (errorMessage()) {
+      <p class="error-message">{{ errorMessage() }}</p>
+    }
+
+    <!-- Displays the quiz list after loading has finished successfully. -->
+    @if (!isLoading() && !errorMessage()) {
+
+      <!-- Displays a message if no quizzes are available. -->
+      @if (recentQuizzes().length === 0) {
+        <p class="empty-message">No quizzes are available yet.</p>
+      }
+
+      <!-- Container grouping all recently published quiz cards. -->
+      <div class="quiz-list">
+
+        <!-- Iterates through the quizzes stored in the recentQuizzes signal. -->
+        @for (quiz of recentQuizzes(); track quiz.quiz_id) {
+
+          <!-- Card containing information and an action for one quiz. -->
+          <mat-card appearance="outlined" class="quiz-card">
+
+            <mat-card-content class="quiz-card-content">
+
+              <!-- Information about the current quiz. -->
+              <div class="quiz-information">
+
+                <h3>{{ quiz.title }}</h3>
+
+                <p>Created by: {{ quiz.author }}</p>
+
+                <p class="quiz-id">
+                  Quiz ID: {{ quiz.quiz_id }}
+                </p>
+
+              </div>
+
+              <!-- Opens the selected quiz. -->
+              <button
+                mat-flat-button
+                type="button"
+                (click)="selectQuizById(quiz.quiz_id)"
+              >
+                Select Quiz
+              </button>
+
+            </mat-card-content>
+
+          </mat-card>
+
+        }
+
+      </div>
+    }
+
+  </section>
+
+</div>

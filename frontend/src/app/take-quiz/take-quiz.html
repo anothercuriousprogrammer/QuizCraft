@@ -1,0 +1,150 @@
+
+<!-- Displays a loading message while the quiz is retrieved. -->
+@if (isLoading()) {
+  <div class="message-container">
+    <p>Loading quiz...</p>
+  </div>
+}
+
+<!-- Displays an error if the quiz could not be retrieved. -->
+@if (errorMessage()) {
+  <div class="message-container error-message">
+    <p>{{ errorMessage() }}</p>
+  </div>
+}
+
+<!-- Displays the quiz if quiz() contains a quiz object. -->
+@if (quiz(); as quizData) {
+
+  <!-- Main container for the quiz-taking page. -->
+  <main class="quiz-container">
+
+    <!-- Header containing the quiz title, description and author. -->
+    <mat-card appearance="outlined" class="quiz-header">
+      <mat-card-content>
+        <h1>{{ quizData.title }}</h1>
+
+        <p class="quiz-description">
+          {{ quizData.description }}
+        </p>
+
+        <p class="quiz-author">
+          Created by: {{ quizData.author }}
+        </p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Section containing all questions belonging to this quiz. -->
+    <section class="questions-section">
+
+      <!-- Iterate through all questions in the quiz. -->
+      @for (question of quizData.questions; track $index; let i = $index) {
+
+        <!-- Card containing one question and its answer options. -->
+        <mat-card appearance="outlined" class="question-card">
+
+          <mat-card-content>
+
+            <!-- Display the question number and question text. -->
+            <h2>Question {{ i + 1 }}</h2>
+
+            <p class="question-text">
+              {{ question.question_text }}
+            </p>
+
+            <!--
+              Each question has its own radio group.
+
+              [value] retrieves the currently selected answer
+              from the selectedAnswers signal.
+
+              (change) calls selectAnswer() when the player
+              selects a different answer.
+
+              [disabled] prevents changing answers while submitting
+              or after the quiz has been submitted successfully.
+            -->
+            <mat-radio-group
+              class="answer-options"
+              [value]="selectedAnswers()[i]"
+              (change)="selectAnswer(i, $event.value)"
+              [disabled]="isSubmitting() || submissionResult() !== null"
+            >
+
+              <!-- Iterate through the available answer options. -->
+              @for (option of question.options; track $index) {
+
+                <mat-radio-button [value]="option">
+                  {{ option }}
+                </mat-radio-button>
+
+              }
+
+            </mat-radio-group>
+
+          </mat-card-content>
+
+        </mat-card>
+
+      }
+
+    </section>
+
+    <!-- Displays the number of questions answered by the player. -->
+    <p class="answer-progress">
+      Answered:
+      {{ selectedAnswers().filter(answer => answer !== null).length }}
+      / {{ quizData.questions.length }}
+    </p>
+
+    <!-- Displays an error if submission fails or answers are missing. -->
+    @if (submissionError()) {
+      <p class="error-message">
+        {{ submissionError() }}
+      </p>
+    }
+
+    <!-- Displays the result after a successful submission. -->
+    @if (submissionResult(); as result) {
+
+      <mat-card appearance="outlined" class="result-container">
+        <mat-card-content>
+
+          <h2>Quiz submitted successfully!</h2>
+
+          <p>
+            Your score:
+            <strong>
+              {{ result.score }} / {{ result.total_questions }}
+            </strong>
+          </p>
+
+          <!-- Navigates the player back to the main dashboard. -->
+          <button
+            mat-flat-button
+            type="button"
+            class="main-menu-button"
+            (click)="goToDashboard()"
+          >
+            Main Menu
+          </button>
+
+        </mat-card-content>
+      </mat-card>
+
+    }
+
+    <!-- Button allowing the player to submit their selected answers. -->
+    <button
+      mat-flat-button
+      type="button"
+      class="submit-button"
+      (click)="submitAnswers()"
+      [disabled]="isSubmitting() || submissionResult() !== null"
+    >
+      {{ isSubmitting() ? 'Submitting...' : 'Submit Quiz' }}
+    </button>
+
+  </main>
+
+}

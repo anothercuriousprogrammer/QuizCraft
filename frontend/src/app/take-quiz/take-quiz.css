@@ -1,0 +1,131 @@
+
+/* Main container for the quiz-taking page. */
+.quiz-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Quiz header card. */
+.quiz-header {
+  background-color: var(--qc-color-surface);
+  border-radius: var(--qc-radius-lg);
+  margin-bottom: var(--qc-space-xl);
+}
+
+/* Quiz title. */
+.quiz-header h1 {
+  margin: 0 0 var(--qc-space-md);
+}
+
+/* Quiz description. */
+.quiz-description {
+  color: var(--qc-color-text-muted);
+  margin-bottom: var(--qc-space-md);
+}
+
+/* Quiz author. */
+.quiz-author {
+  color: var(--qc-color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+/* Container grouping all question cards. */
+.questions-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-lg);
+}
+
+/* Individual question card. */
+.question-card {
+  background-color: var(--qc-color-surface);
+  border-radius: var(--qc-radius-lg);
+}
+
+/* Question heading. */
+.question-card h2 {
+  font-size: 1.15rem;
+  margin: 0 0 var(--qc-space-md);
+}
+
+/* Question text. */
+.question-text {
+  margin-bottom: var(--qc-space-lg);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Container for the available answer options. */
+.answer-options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--qc-space-md);
+}
+
+/* Answer progress information. */
+.answer-progress {
+  color: var(--qc-color-text-muted);
+  margin: var(--qc-space-lg) 0;
+  text-align: right;
+}
+
+/* Error messages. */
+.error-message {
+  color: var(--qc-color-error);
+  margin: var(--qc-space-md) 0;
+}
+
+/* Loading and general message containers. */
+.message-container {
+  max-width: 900px;
+  margin: var(--qc-space-xl) auto;
+  padding: var(--qc-space-lg);
+  background-color: var(--qc-color-surface);
+  border-radius: var(--qc-radius-md);
+}
+
+/* Result card displayed after successful submission. */
+.result-container {
+  margin-top: var(--qc-space-xl);
+  background-color: var(--qc-color-surface);
+  border-radius: var(--qc-radius-lg);
+}
+
+/* Result heading. */
+.result-container h2 {
+  margin: 0 0 var(--qc-space-md);
+  color: var(--qc-color-success);
+}
+
+/* Main menu button inside the result card. */
+.main-menu-button {
+  margin-top: var(--qc-space-md);
+}
+
+/* Submit button. */
+.submit-button {
+  margin-top: var(--qc-space-xl);
+  min-width: 150px;
+}
+
+/* Responsive adjustments for smaller screens. */
+@media (max-width: 600px) {
+
+  .quiz-header,
+  .question-card,
+  .result-container {
+    border-radius: var(--qc-radius-md);
+  }
+
+  .submit-button {
+    width: 100%;
+  }
+
+  .answer-progress {
+    text-align: left;
+  }
+
+}

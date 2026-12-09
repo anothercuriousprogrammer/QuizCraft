@@ -1,0 +1,123 @@
+
+/* Main container for the leaderboard page. */
+.leaderboards-container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Page heading and introductory text. */
+.page-header {
+  margin-bottom: var(--qc-space-xl);
+}
+
+.page-header h1 {
+  margin: 0 0 var(--qc-space-sm);
+}
+
+.page-description {
+  color: var(--qc-color-text-muted);
+  margin: 0;
+}
+
+/* Container grouping all leaderboard cards. */
+.leaderboards-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-lg);
+}
+
+/* Individual leaderboard card. */
+.leaderboard-card {
+  background-color: var(--qc-color-surface);
+  border-radius: var(--qc-radius-lg);
+}
+
+/* Header containing the quiz title and score. */
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qc-space-md);
+  padding: var(--qc-space-lg);
+}
+
+/* Allows long quiz titles to wrap. */
+.quiz-header mat-card-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Displays the highest score prominently. */
+.score {
+  flex-shrink: 0;
+  padding: var(--qc-space-sm) var(--qc-space-md);
+  background-color: var(--qc-color-primary);
+  color: white;
+  border-radius: var(--qc-radius-md);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Information about quiz creation. */
+.quiz-information {
+  padding-bottom: var(--qc-space-md);
+  border-bottom: 1px solid var(--qc-color-border);
+}
+
+.quiz-information p,
+.best-result p {
+  margin: var(--qc-space-sm) 0;
+  overflow-wrap: anywhere;
+}
+
+/* Information about the highest-scoring attempt. */
+.best-result {
+  padding-top: var(--qc-space-md);
+}
+
+.best-result h3 {
+  margin: 0 0 var(--qc-space-sm);
+  color: var(--qc-color-primary);
+}
+
+/* Loading and empty-state messages. */
+.loading-message,
+.empty-message {
+  color: var(--qc-color-text-muted);
+}
+
+.empty-card {
+  background-color: var(--qc-color-surface);
+  border-radius: var(--qc-radius-lg);
+}
+
+/* Error message. */
+.error-message {
+  color: var(--qc-color-error);
+}
+
+/* Navigation button. */
+.navigation-buttons {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--qc-space-xl);
+}
+
+/* Responsive adjustments for smartphones. */
+@media (max-width: 600px) {
+
+  .quiz-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .score {
+    align-self: flex-start;
+  }
+
+  .navigation-buttons button {
+    width: 100%;
+  }
+
+}

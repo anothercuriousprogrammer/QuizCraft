@@ -1,0 +1,51 @@
+
+<!-- Main container for the welcome page. -->
+<div class="welcome-container">
+
+  <!-- Card containing the application title and login form. -->
+  <mat-card appearance="outlined" class="welcome-card">
+
+    <mat-card-content>
+
+      <!-- Application title and introductory text. -->
+      <div class="welcome-header">
+        <h1>QuizCraft</h1>
+        <p class="subtitle">
+          Welcome! Ready to test your knowledge?
+        </p>
+      </div>
+
+      <!-- Form area where the user enters their username and starts a session. -->
+      <div class="session-form">
+
+        <!-- Username input field connected to the username signal. -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Enter your username</mat-label>
+
+          <input
+            matInput
+            type="text"
+            id="username"
+            placeholder="Your username"
+            [value]="username()"
+            (input)="username.set($any($event.target).value)"
+          />
+        </mat-form-field>
+
+        <!-- Creates a new session and navigates to the dashboard. -->
+        <button
+          mat-flat-button
+          type="button"
+          class="login-button"
+          (click)="logIn()"
+        >
+          Log In
+        </button>
+
+      </div>
+
+    </mat-card-content>
+
+  </mat-card>
+
+</div>

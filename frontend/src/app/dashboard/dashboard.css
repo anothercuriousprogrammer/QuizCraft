@@ -1,0 +1,100 @@
+
+/* Main dashboard container. */
+
+.dashboard-container {
+  width: 100%;
+}
+
+
+/* Dashboard heading. */
+
+.dashboard-container h1 {
+  margin-bottom: var(--qc-space-xl);
+}
+
+
+/* Grid containing the menu cards. */
+
+.menu-options {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: var(--qc-space-lg);
+}
+
+
+/* Individual menu cards. */
+
+.menu-card {
+  background-color: var(--qc-color-surface);
+
+  border-radius: var(--qc-radius-lg);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* Card hover effect. */
+
+.menu-card:hover {
+  transform: translateY(-4px);
+
+  box-shadow: var(--qc-shadow-elevated);
+}
+
+
+/* Content inside the cards. */
+
+.menu-card mat-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: var(--qc-space-sm);
+
+  padding: var(--qc-space-lg);
+}
+
+
+/* Card icons. */
+
+.menu-icon {
+  color: var(--qc-color-secondary);
+
+  font-size: 2.5rem;
+
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+
+/* Card headings. */
+
+.menu-card h2 {
+  margin: var(--qc-space-sm) 0 0;
+}
+
+
+/* Card descriptions. */
+
+.menu-card p {
+  color: var(--qc-color-text-muted);
+
+  margin: 0 0 var(--qc-space-md);
+}
+
+
+/* Responsive layout for smaller screens. */
+
+@media (max-width: 768px) {
+
+  .menu-options {
+    grid-template-columns: 1fr;
+  }
+
+}

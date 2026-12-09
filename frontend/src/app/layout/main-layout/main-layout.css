@@ -1,0 +1,92 @@
+
+/* Application header */
+
+.app-toolbar {
+  min-height: 72px;
+  height: auto;
+  padding: 0 var(--qc-space-lg);
+
+  background-color: var(--qc-color-primary);
+  color: white;
+}
+
+
+/* Container holding the branding and navigation */
+
+.header-content {
+  width: 100%;
+  max-width: var(--qc-content-max-width);
+  min-height: 72px;
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qc-space-lg);
+}
+
+
+/* Application branding */
+
+.brand {
+  color: white;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+
+/* Navigation */
+
+.main-navigation {
+  display: flex;
+  align-items: center;
+  gap: var(--qc-space-sm);
+}
+
+.main-navigation a {
+  color: white;
+  font-size: 0.95rem;
+}
+
+/* Highlight the currently selected page. */
+.main-navigation a.active {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+
+/* Main page content */
+
+.main-content {
+  max-width: var(--qc-content-max-width);
+  margin: 0 auto;
+  padding: var(--qc-space-xl);
+}
+
+
+/* Responsive navigation */
+
+@media (max-width: 768px) {
+
+  .app-toolbar {
+    padding: var(--qc-space-md);
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--qc-space-sm) 0;
+  }
+
+  .main-navigation {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--qc-space-xs);
+  }
+
+  .main-content {
+    padding: var(--qc-space-md);
+  }
+
+}

@@ -1,0 +1,108 @@
+/* Main container for the question creation page. */
+.questions-container {
+  width: 100%;
+}
+
+/* Page heading. */
+.questions-container h1 {
+  margin-bottom: var(--qc-space-sm);
+}
+
+/* Displays the quiz ID. */
+.quiz-id {
+  color: var(--qc-color-text-muted);
+  margin-bottom: var(--qc-space-xl);
+  overflow-wrap: anywhere;
+}
+
+/* Individual question cards. */
+.question-card {
+  margin-bottom: var(--qc-space-lg);
+  background-color: var(--qc-color-surface);
+  border-radius: var(--qc-radius-lg);
+}
+
+/* Header containing the question number and remove button. */
+.question-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qc-space-md);
+  padding: var(--qc-space-lg);
+}
+
+/* Question card content. */
+.question-card mat-card-content {
+  padding: var(--qc-space-lg);
+}
+
+/* Material form fields use the full available width. */
+.full-width {
+  width: 100%;
+}
+
+/* Incorrect answers section. */
+.incorrect-answers-section {
+  margin-top: var(--qc-space-md);
+}
+
+.incorrect-answers-section h3 {
+  margin-bottom: var(--qc-space-md);
+}
+
+/* Incorrect-answer input and remove button. */
+.answer-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--qc-space-md);
+}
+
+.answer-field {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Position the remove-answer button alongside its input. */
+.remove-answer-button {
+  margin-top: var(--qc-space-sm);
+}
+
+/* Buttons below all question cards. */
+.bottom-buttons {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--qc-space-md);
+  margin-top: var(--qc-space-xl);
+}
+
+/* Responsive adjustments for smaller screens. */
+@media (max-width: 600px) {
+
+  .question-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .answer-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .answer-field {
+    width: 100%;
+  }
+
+  .remove-answer-button {
+    margin-top: 0;
+    margin-bottom: var(--qc-space-md);
+  }
+
+  .bottom-buttons {
+    flex-direction: column;
+  }
+
+  .bottom-buttons button {
+    width: 100%;
+  }
+}

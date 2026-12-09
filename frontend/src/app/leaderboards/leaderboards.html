@@ -1,0 +1,117 @@
+
+<!-- Main container for the leaderboard page. -->
+<div class="leaderboards-container">
+
+  <!-- Page heading and introductory text. -->
+  <header class="page-header">
+    <h1>Leaderboards</h1>
+
+    <p class="page-description">
+      Discover the highest scores achieved in each quiz.
+    </p>
+  </header>
+
+  <!-- Displays a loading message while leaderboard data is retrieved. -->
+  @if (isLoading()) {
+    <p class="loading-message">Loading leaderboards...</p>
+  }
+
+  <!-- Displays an error message if the backend request fails. -->
+  @if (errorMessage()) {
+    <p class="error-message">{{ errorMessage() }}</p>
+  }
+
+  <!-- Displays a message if no leaderboard entries are available. -->
+  @if (!isLoading() && !errorMessage() && leaderboards().length === 0) {
+    <mat-card appearance="outlined" class="empty-card">
+      <mat-card-content>
+        <p class="empty-message">
+          No completed quiz attempts yet. Be the first to complete a quiz!
+        </p>
+      </mat-card-content>
+    </mat-card>
+  }
+
+  <!-- Displays the leaderboard entries when data is available. -->
+  @if (!isLoading() && leaderboards().length > 0) {
+
+    <!-- Container grouping all leaderboard cards. -->
+    <div class="leaderboards-list">
+
+      <!-- Iterates through the leaderboard entries. -->
+      @for (entry of leaderboards(); track entry.quiz_id) {
+
+        <!-- Card containing the leaderboard information for one quiz. -->
+        <mat-card appearance="outlined" class="leaderboard-card">
+
+          <!-- Header containing the quiz title and highest score. -->
+          <mat-card-header class="quiz-header">
+
+            <mat-card-title>
+              {{ entry.quiz_title }}
+            </mat-card-title>
+
+            <span class="score">
+              {{ entry.highest_score }} / {{ entry.total_questions }}
+            </span>
+
+          </mat-card-header>
+
+          <mat-card-content>
+
+            <!-- Information about the quiz itself. -->
+            <div class="quiz-information">
+
+              <p>
+                <strong>Created by:</strong>
+                {{ entry.quiz_author }}
+              </p>
+
+              <!-- Formats the quiz creation date and time. -->
+              <p>
+                <strong>Created on:</strong>
+                {{ entry.quiz_created_at | date:'dd.MM.yyyy HH:mm' }}
+              </p>
+
+            </div>
+
+            <!-- Information about the highest-scoring attempt. -->
+            <div class="best-result">
+
+              <h3>Best Result</h3>
+
+              <p>
+                <strong>Achieved by:</strong>
+                {{ entry.achieved_by }}
+              </p>
+
+              <!-- Formats the date and time of the highest score. -->
+              <p>
+                <strong>Achieved on:</strong>
+                {{ entry.achieved_at | date:'dd.MM.yyyy HH:mm' }}
+              </p>
+
+            </div>
+
+          </mat-card-content>
+
+        </mat-card>
+
+      }
+
+    </div>
+
+  }
+
+  <!-- Navigation button returning to the main dashboard. -->
+  <div class="navigation-buttons">
+    <button
+      mat-flat-button
+      type="button"
+      (click)="goToDashboard()"
+    >
+      Main Menu
+    </button>
+  </div>
+
+</div>

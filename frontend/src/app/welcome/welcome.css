@@ -1,0 +1,70 @@
+
+/* Centers the welcome card within the available screen space. */
+.welcome-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: var(--qc-space-xl);
+}
+
+/* Main welcome card. */
+.welcome-card {
+  width: 100%;
+  max-width: 480px;
+  padding: var(--qc-space-xl);
+  background-color: var(--qc-color-surface);
+  border-radius: var(--qc-radius-lg);
+  box-shadow: var(--qc-shadow-elevated);
+}
+
+/* Application title and introductory text. */
+.welcome-header {
+  text-align: center;
+  margin-bottom: var(--qc-space-xl);
+}
+
+.welcome-header h1 {
+  margin: 0 0 var(--qc-space-md);
+  color: var(--qc-color-primary);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: var(--qc-color-text-muted);
+  margin: 0;
+}
+
+/* Username input and login button. */
+.session-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--qc-space-md);
+}
+
+/* Makes the input field occupy the full card width. */
+.full-width {
+  width: 100%;
+}
+
+/* Login button. */
+.login-button {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* Responsive adjustments for smartphones. */
+@media (max-width: 600px) {
+  .welcome-container {
+    padding: var(--qc-space-md);
+  }
+
+  .welcome-card {
+    padding: var(--qc-space-lg);
+  }
+
+  .welcome-header h1 {
+    font-size: 2rem;
+  }
+}

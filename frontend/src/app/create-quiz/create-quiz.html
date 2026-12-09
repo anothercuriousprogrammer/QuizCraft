@@ -1,0 +1,125 @@
+<!-- Main container for the quiz creation page. -->
+<div class="create-quiz-container">
+
+  <h1>Create a New Quiz</h1>
+
+  <p class="step-description">
+    Step 1 of 2 – Basic Information
+  </p>
+
+  <!--
+    Angular template-driven form.
+
+    #quizForm="ngForm" creates a reference to the Angular form instance.
+    This allows us to access the form's validity and submission state.
+
+    (ngSubmit) calls continueToQuestions() when the user submits the form.
+  -->
+  <form #quizForm="ngForm" (ngSubmit)="continueToQuestions()">
+
+    <!-- Form field for the quiz title. -->
+    <div class="form-group">
+
+      <mat-form-field appearance="outline" class="full-width">
+
+        <mat-label>Quiz Title</mat-label>
+
+        <!--
+          matInput applies Angular Material styling to the input.
+
+          [(ngModel)] binds the input to the title property.
+
+          name registers the input with Angular's template-driven form.
+
+          required makes the field mandatory.
+
+          #titleModel allows us to check the validity of this input.
+        -->
+        <input
+          matInput
+          type="text"
+          id="title"
+          name="title"
+          [(ngModel)]="title"
+          placeholder="Enter quiz title"
+          required
+          #titleModel="ngModel"
+        />
+
+        @if (titleModel.invalid && (titleModel.touched || quizForm.submitted)) {
+          <mat-error>
+            Please enter a quiz title.
+          </mat-error>
+        }
+
+      </mat-form-field>
+
+    </div>
+
+    <!-- Form field for the quiz description. -->
+    <div class="form-group">
+
+      <mat-form-field appearance="outline" class="full-width">
+
+        <mat-label>Description</mat-label>
+
+        <!--
+          matInput also works with textarea elements.
+
+          [(ngModel)] binds the textarea to the description property.
+
+          required makes the field mandatory.
+
+          #descriptionModel allows us to check its validity.
+        -->
+        <textarea
+          matInput
+          id="description"
+          name="description"
+          [(ngModel)]="description"
+          placeholder="Describe what your quiz is about"
+          rows="5"
+          required
+          #descriptionModel="ngModel"
+        ></textarea>
+
+        @if (descriptionModel.invalid && (descriptionModel.touched || quizForm.submitted)) {
+          <mat-error>
+            Please enter a quiz description.
+          </mat-error>
+        }
+
+      </mat-form-field>
+
+    </div>
+
+    <!-- Display an error returned by the TypeScript component. -->
+    @if (errorMessage) {
+      <p class="error-message" role="alert">
+        {{ errorMessage }}
+      </p>
+    }
+
+    <!-- Container for the submit button. -->
+    <div class="button-container">
+
+      <!--
+        mat-flat-button applies Angular Material's filled button styling.
+
+        The button is disabled if the form is invalid
+        or if a request is already being processed.
+      -->
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        [disabled]="quizForm.invalid || isLoading"
+      >
+        {{ isLoading ? 'Creating Quiz...' : 'Continue' }}
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

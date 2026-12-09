@@ -1,0 +1,56 @@
+/* Main container for the quiz creation page. */
+.create-quiz-container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: var(--qc-space-xl);
+
+  background-color: var(--qc-color-surface);
+  border: 1px solid var(--qc-color-border);
+  border-radius: var(--qc-radius-lg);
+  box-shadow: var(--qc-shadow-card);
+}
+
+/* Page heading. */
+.create-quiz-container h1 {
+  margin: 0 0 var(--qc-space-sm);
+}
+
+/* Description of the current creation step. */
+.step-description {
+  color: var(--qc-color-text-muted);
+  margin: 0 0 var(--qc-space-xl);
+}
+
+/* Form groups. */
+.form-group {
+  margin-bottom: var(--qc-space-md);
+}
+
+/* Make Material form fields use the full available width. */
+.full-width {
+  width: 100%;
+}
+
+/* Error messages returned by the backend or component. */
+.error-message {
+  color: var(--qc-color-error);
+  margin: 0 0 var(--qc-space-md);
+}
+
+/* Position the submit button on the right. */
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--qc-space-lg);
+}
+
+/* Adjust spacing on smaller screens. */
+@media (max-width: 600px) {
+  .create-quiz-container {
+    padding: var(--qc-space-md);
+  }
+
+  .button-container button {
+    width: 100%;
+  }
+}
