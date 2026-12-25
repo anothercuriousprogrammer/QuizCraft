@@ -1,13 +1,13 @@
 import { Routes } from '@angular/router';
-import { Welcome } from './welcome/welcome';
-import { MainLayout } from './layout/main-layout/main-layout';
-import { Dashboard } from './dashboard/dashboard';
-import { CreateQuiz } from './create-quiz/create-quiz';
-import { AddQuestions } from './add-questions/add-questions';
-import { QuizCreated } from './quiz-created/quiz-created';
-import { SelectQuiz } from './select-quiz/select-quiz';
-import { TakeQuiz } from './take-quiz/take-quiz';
-import { Leaderboards } from './leaderboards/leaderboards';
+import { Welcome } from './components/welcome/welcome';
+import { MainLayout } from './components/layout/main-layout/main-layout';
+import { Dashboard } from './components/dashboard/dashboard';
+import { CreateQuiz } from './components/create-quiz/create-quiz';
+import { AddQuestions } from './components/add-questions/add-questions';
+import { QuizCreated } from './components/quiz-created/quiz-created';
+import { SelectQuiz } from './components/select-quiz/select-quiz';
+import { TakeQuiz } from './components/take-quiz/take-quiz';
+import { Leaderboards } from './components/leaderboards/leaderboards';
 
 
 export const routes: Routes = [

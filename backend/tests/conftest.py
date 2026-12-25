@@ -1,9 +1,8 @@
-
 import pytest
 import mongomock
 from datetime import datetime, timedelta, timezone
 
-import app as app_module
+from app import create_app
 
 
 @pytest.fixture
@@ -11,19 +10,8 @@ def mongo_db():
     """
     Provides an isolated, simulated MongoDB database for each test.
 
-    Replaces the collections used by the Flask application
-    with mongomock collections.
-
-    Restores the original collections after the test finishes.
+    Uses mongomock so tests do not interact with the real database.
     """
-
-    # Save the original MongoDB collections.
-    original_collections = {
-        "user_sessions": app_module.user_sessions,
-        "quizzes": app_module.quizzes,
-        "quiz_attempts": app_module.quiz_attempts,
-        "quiz_leaderboards": app_module.quiz_leaderboards
-    }
 
     # Create a simulated MongoDB client.
     mock_client = mongomock.MongoClient()
@@ -31,20 +19,8 @@ def mongo_db():
     # Create a separate database for testing.
     test_db = mock_client["quizcraft_v2_test"]
 
-    # Replace the application's collections with test collections.
-    app_module.user_sessions = test_db["user_sessions"]
-    app_module.quizzes = test_db["quizzes"]
-    app_module.quiz_attempts = test_db["quiz_attempts"]
-    app_module.quiz_leaderboards = test_db["quiz_leaderboards"]
-
     # Provide the test database to the test.
     yield test_db
-
-    # Restore the original collections after the test.
-    app_module.user_sessions = original_collections["user_sessions"]
-    app_module.quizzes = original_collections["quizzes"]
-    app_module.quiz_attempts = original_collections["quiz_attempts"]
-    app_module.quiz_leaderboards = original_collections["quiz_leaderboards"]
 
     # Close the simulated MongoDB connection.
     mock_client.close()
@@ -55,15 +31,24 @@ def client(mongo_db):
     """
     Provides a Flask test client.
 
-    Allows tests to send HTTP requests to the Flask application
-    without starting the development server.
+    Creates a Flask application using the simulated MongoDB collections.
+    Allows HTTP requests without starting the development server.
     """
 
-    # Enable Flask testing mode.
-    app_module.app.config.update(TESTING=True)
+    # Provide the simulated collections to the application factory.
+    test_collections = {
+        "user_sessions": mongo_db["user_sessions"],
+        "quizzes": mongo_db["quizzes"],
+        "quiz_attempts": mongo_db["quiz_attempts"],
+        "quiz_leaderboards": mongo_db["quiz_leaderboards"]
+    }
+
+    # Create a Flask application configured for testing.
+    test_app = create_app(test_collections)
+    test_app.config.update(TESTING=True)
 
     # Create and provide the Flask test client.
-    with app_module.app.test_client() as test_client:
+    with test_app.test_client() as test_client:
         yield test_client
 
 
@@ -251,5 +236,3 @@ def published_quizzes(mongo_db):
 
     # Return the generated quiz IDs.
     return [str(quiz_id) for quiz_id in result.inserted_ids]
-
-

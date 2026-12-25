@@ -55,6 +55,20 @@ Install the required npm packages:
 npm install
 
 
+### 3. Running Backend Tests #######################
+
+Navigate to the backend directory (if you are not already there):
+cd backend
+
+Activate the Python virtual environment (if it is not already activated):
+.\.venv\Scripts\Activate.ps1
+
+Run the automated backend tests:
+py -m pytest
+
+All 38 tests should pass successfully.
+
+
 ## Running the Application ######################
 
 Both the backend and frontend must be running to use the application.

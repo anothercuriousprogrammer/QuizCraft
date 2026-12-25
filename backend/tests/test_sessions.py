@@ -1,7 +1,9 @@
-
 """
 Tests for the user session API endpoint.
 """
+
+from bson import ObjectId
+
 
 def test_create_user_session(client, mongo_db):
     """
@@ -25,7 +27,9 @@ def test_create_user_session(client, mongo_db):
     assert response_data["username"] == "Alice"
 
     # Check that the session was actually stored in the database.
-    saved_session = mongo_db["user_sessions"].find_one()
+    saved_session = mongo_db["user_sessions"].find_one({
+        "_id": ObjectId(response_data["session_id"])
+    })
 
     assert saved_session is not None
     assert saved_session["username"] == "Alice"
